@@ -1,0 +1,6 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <rect width="128" height="128" rx="28" fill="#18181B"/>
+  <text x="64" y="62" font-family="Geist Mono, Roboto Mono, monospace" font-size="32" font-weight="500" fill="#45B521" text-anchor="middle">23:51</text>
+  <rect x="34" y="80" width="60" height="6" rx="3" fill="#3F3F46"/>
+  <rect x="34" y="94" width="40" height="6" rx="3" fill="#3F3F46"/>
+</svg>

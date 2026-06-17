@@ -1,0 +1,21 @@
+{
+  "name": "TimeStamp",
+  "id": "1646585554125887759",
+  "api": "1.0.0",
+  "main": "code.js",
+  "capabilities": [],
+  "permissions": ["currentuser"],
+  "enableProposedApi": false,
+  "documentAccess": "dynamic-page",
+  "editorType": [
+    "figma"
+  ],
+  "ui": "ui.html",
+  "networkAccess": {
+    "allowedDomains": [
+      "https://s3-alpha.figma.com",
+      "https://www.figma.com"
+    ],
+    "reasoning": "Loads the current user's Figma avatar to display next to the author name in the timestamp block."
+  }
+}

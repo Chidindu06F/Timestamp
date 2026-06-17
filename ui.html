@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #0a0a0b;
+    --muted: #57585f;
+    --border: #e4e4e7;
+    --border-strong: #d4d4d8;
+    --ring: #18181b;
+    --primary: #18181b;
+    --primary-fg: #fafafa;
+    --primary-hover: #27272a;
+    --error-bg: #fef2f2;
+    --error-fg: #b91c1c;
+    --error-border: #fecaca;
+    --radius: 8px;
+    --radius-sm: 6px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .header h1 {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .header p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--fg);
+  }
+
+  .optional {
+    color: var(--muted);
+    font-weight: 400;
+    margin-left: 4px;
+  }
+
+  input, textarea {
+    width: 100%;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    outline: none;
+    transition: border-color 120ms ease, box-shadow 120ms ease;
+  }
+
+  input:hover, textarea:hover {
+    border-color: var(--border-strong);
+  }
+
+  input:focus, textarea:focus {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
+  }
+
+  textarea {
+    resize: none;
+    min-height: 72px;
+    font-family: var(--font-sans);
+    line-height: 1.45;
+  }
+
+  .alert {
+    display: none;
+    font-size: 12px;
+    background: var(--error-bg);
+    color: var(--error-fg);
+    border: 1px solid var(--error-border);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+  }
+
+  .alert.visible {
+    display: block;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  button {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    border: 1px solid var(--primary);
+    background: var(--primary);
+    color: var(--primary-fg);
+    border-radius: var(--radius-sm);
+    padding: 9px 14px;
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;
+  }
+
+  button:hover:not(:disabled) {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+  }
+
+  button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.2);
+  }
+
+  button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .footer {
+    font-size: 11px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+
+  .footer code {
+    font-family: "Geist Mono", "Roboto Mono", ui-monospace, monospace;
+    font-size: 11px;
+    background: #f4f4f5;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: var(--fg);
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Timestamp</h1>
+      <p>Insert a structured timestamp into a Frame or Section.</p>
+    </div>
+
+    <div id="alert" class="alert"></div>
+
+    <div class="field">
+      <label for="createdBy">Created by</label>
+      <input id="createdBy" type="text" autocomplete="off" spellcheck="false" />
+    </div>
+
+    <div class="field">
+      <label for="note">Note <span class="optional">(optional)</span></label>
+      <textarea id="note" rows="3" placeholder="Add context about this design state…"></textarea>
+    </div>
+
+    <div class="actions">
+      <button id="insert" type="button">Insert Timestamp</button>
+    </div>
+
+    <div class="footer">
+      Date and time are <code>system-generated</code> and locked.
+    </div>
+  </div>
+
+<script>
+  const createdByInput = document.getElementById('createdBy');
+  const noteInput = document.getElementById('note');
+  const insertBtn = document.getElementById('insert');
+  const alertBox = document.getElementById('alert');
+
+  let selectionValid = false;
+
+  function showError(message) {
+    alertBox.textContent = message;
+    alertBox.classList.add('visible');
+  }
+
+  function clearError() {
+    alertBox.textContent = '';
+    alertBox.classList.remove('visible');
+  }
+
+  function refreshButtonState() {
+    if (!selectionValid) {
+      insertBtn.disabled = true;
+      return;
+    }
+    insertBtn.disabled = createdByInput.value.trim().length === 0;
+  }
+
+  insertBtn.addEventListener('click', () => {
+    if (!selectionValid) {
+      showError('Please select a Frame or Section.');
+      return;
+    }
+    clearError();
+    parent.postMessage({
+      pluginMessage: {
+        type: 'insert',
+        createdBy: createdByInput.value,
+        note: noteInput.value,
+      },
+    }, '*');
+  });
+
+  createdByInput.addEventListener('input', () => {
+    clearError();
+    refreshButtonState();
+  });
+
+  noteInput.addEventListener('input', clearError);
+
+  window.addEventListener('message', (event) => {
+    const msg = event.data.pluginMessage;
+    if (!msg) return;
+
+    if (msg.type === 'init') {
+      createdByInput.value = msg.userName || '';
+      selectionValid = !!msg.valid;
+      if (!selectionValid) {
+        showError('Please select a Frame or Section.');
+      }
+      refreshButtonState();
+    }
+
+    if (msg.type === 'selection') {
+      selectionValid = !!msg.valid;
+      if (selectionValid) {
+        clearError();
+      } else {
+        showError('Please select a Frame or Section.');
+      }
+      refreshButtonState();
+    }
+
+    if (msg.type === 'error') {
+      showError(msg.message);
+    }
+  });
+</script>
+</body>
+</html>

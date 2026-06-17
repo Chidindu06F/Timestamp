@@ -1,0 +1,45 @@
+<svg width="1920" height="960" viewBox="0 0 1920 960" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1920" height="960" fill="#F4F4F5"/>
+  <text x="200" y="116" font-family="Inter, sans-serif" font-size="38" font-weight="600" fill="#18181B">Timestamp</text>
+  <text x="412" y="116" font-family="Inter, sans-serif" font-size="26" fill="#71717A">stamp who, when, and why onto any frame</text>
+
+  <g>
+    <rect x="200" y="180" width="720" height="300" rx="20" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="2"/>
+    <text x="248" y="256" font-family="Geist Mono, Roboto Mono, monospace" font-size="28" fill="#45B521">03 Mar 2026 09:42</text>
+    <text x="248" y="308" font-family="Geist Mono, Roboto Mono, monospace" font-size="28" font-weight="500" fill="#18181B">Created by: Dindu</text>
+    <circle cx="558" cy="298" r="16" fill="#CE93B8"/>
+    <text x="248" y="360" font-family="Geist Mono, Roboto Mono, monospace" font-size="24" fill="#57585F">Kickoff wireframes for the new</text>
+    <text x="248" y="396" font-family="Geist Mono, Roboto Mono, monospace" font-size="24" fill="#57585F">dashboard. Still rough, please do not</text>
+    <text x="248" y="432" font-family="Geist Mono, Roboto Mono, monospace" font-size="24" fill="#57585F">ship or share with the client yet.</text>
+  </g>
+
+  <g>
+    <rect x="1000" y="230" width="720" height="300" rx="20" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="2"/>
+    <text x="1048" y="306" font-family="Geist Mono, Roboto Mono, monospace" font-size="28" fill="#45B521">28 Apr 2026 16:05</text>
+    <text x="1048" y="358" font-family="Geist Mono, Roboto Mono, monospace" font-size="28" font-weight="500" fill="#18181B">Created by: Dindu</text>
+    <circle cx="1358" cy="348" r="16" fill="#CE93B8"/>
+    <text x="1048" y="410" font-family="Geist Mono, Roboto Mono, monospace" font-size="24" fill="#57585F">Checkout v3 with fixes from the second</text>
+    <text x="1048" y="446" font-family="Geist Mono, Roboto Mono, monospace" font-size="24" fill="#57585F">round of usability testing. Findings:</text>
+    <text x="1048" y="482" font-family="Geist Mono, Roboto Mono, monospace" font-size="24" fill="#57585F" text-decoration="underline">https://linear.app/acme/DES-214</text>
+  </g>
+
+  <g>
+    <rect x="200" y="520" width="720" height="300" rx="20" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="2"/>
+    <text x="248" y="596" font-family="Geist Mono, Roboto Mono, monospace" font-size="28" fill="#45B521">12 Jun 2026 23:51</text>
+    <text x="248" y="648" font-family="Geist Mono, Roboto Mono, monospace" font-size="28" font-weight="500" fill="#18181B">Created by: Dindu</text>
+    <circle cx="558" cy="638" r="16" fill="#CE93B8"/>
+    <text x="248" y="700" font-family="Geist Mono, Roboto Mono, monospace" font-size="24" fill="#57585F">Final version. Client approved this</text>
+    <text x="248" y="736" font-family="Geist Mono, Roboto Mono, monospace" font-size="24" fill="#57585F">layout over email this evening, no</text>
+    <text x="248" y="772" font-family="Geist Mono, Roboto Mono, monospace" font-size="24" fill="#57585F">further changes expected before launch.</text>
+  </g>
+
+  <g>
+    <rect x="1000" y="570" width="720" height="300" rx="20" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="2"/>
+    <text x="1048" y="646" font-family="Geist Mono, Roboto Mono, monospace" font-size="28" fill="#45B521">13 Jun 2026 11:20</text>
+    <text x="1048" y="698" font-family="Geist Mono, Roboto Mono, monospace" font-size="28" font-weight="500" fill="#18181B">Created by: Dindu</text>
+    <circle cx="1358" cy="688" r="16" fill="#CE93B8"/>
+    <text x="1048" y="750" font-family="Geist Mono, Roboto Mono, monospace" font-size="24" fill="#57585F">Handed off to engineering today. All</text>
+    <text x="1048" y="786" font-family="Geist Mono, Roboto Mono, monospace" font-size="24" fill="#57585F">spacing and behavior specs live in the</text>
+    <text x="1048" y="822" font-family="Geist Mono, Roboto Mono, monospace" font-size="24" fill="#57585F">Dev Mode annotations on this frame.</text>
+  </g>
+</svg>
